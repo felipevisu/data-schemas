@@ -1,0 +1,14 @@
+{
+  "name": "schema-tools",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "validate": "node validate.mjs",
+    "publish": "node publish.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}
