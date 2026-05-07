@@ -5,10 +5,14 @@
   "private": true,
   "scripts": {
     "validate": "node validate.mjs",
-    "publish": "node publish.mjs"
+    "publish": "node publish.mjs",
+    "test": "node test.mjs"
   },
   "dependencies": {
     "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "json-schema-faker": "^0.5.6",
+    "json-schema-to-zod": "^2.4.0",
+    "zod": "^3.24.0"
   }
 }

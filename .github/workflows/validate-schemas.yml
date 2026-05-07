@@ -24,6 +24,10 @@ jobs:
         working-directory: tools
         run: npm ci || npm install
 
+      - name: Contract test schemas (offline)
+        working-directory: tools
+        run: node test.mjs
+
       - name: Validate syntax + backward compatibility
         working-directory: tools
         run: node validate.mjs
