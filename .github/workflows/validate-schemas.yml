@@ -1,0 +1,29 @@
+name: validate-schemas
+
+on:
+  pull_request:
+    paths:
+      - "schemas/**"
+      - "tools/**"
+      - ".github/workflows/validate-schemas.yml"
+
+jobs:
+  validate:
+    runs-on: self-hosted
+    env:
+      REGISTRY_URL: http://localhost:8081
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install tools deps
+        working-directory: tools
+        run: npm ci || npm install
+
+      - name: Validate syntax + backward compatibility
+        working-directory: tools
+        run: node validate.mjs
